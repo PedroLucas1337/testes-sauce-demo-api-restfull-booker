@@ -1,0 +1,610 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Restfull Booker
+meta:
+  id: wrk_3d0f91dfa0f14cf8a20fc44e5cd32a18
+  created: 1778883349958
+  modified: 1778883349958
+  description: ""
+collection:
+  - name: Auth
+    meta:
+      id: fld_80f75777d1fc49609c402a7c2761669b
+      created: 1778883385795
+      modified: 1778883385795
+      sortKey: -1778883385795
+      description: ""
+    children:
+      - url: "{{baseUrl}}/auth"
+        name: Auth Create Token
+        meta:
+          id: req_ddbbc95115724221b9b0086d9ee7167e
+          created: 1778883660021
+          modified: 1778885763055
+          isPrivate: false
+          description: ""
+          sortKey: -1778883660021
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"username": "admin",
+            	"password": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/auth"
+        name: Auth with wrong password
+        meta:
+          id: req_4d699d934474459cb586f5c4862a7af0
+          created: 1778884512236
+          modified: 1778885753764
+          isPrivate: false
+          description: ""
+          sortKey: -1778884512236
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"username": "admin",
+            	"password": "password12345"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/auth"
+        name: Auth with wrong username
+        meta:
+          id: req_20d5e402bd884887b4e9656cb03f4987
+          created: 1778884558221
+          modified: 1778885740238
+          isPrivate: false
+          description: ""
+          sortKey: -1778884558221
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"username": "admin123",
+            	"password": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/auth"
+        name: Auth without fields
+        meta:
+          id: req_003ce164d27d40ffbfb82adb5d0b0359
+          created: 1778884608211
+          modified: 1778885728322
+          isPrivate: false
+          description: ""
+          sortKey: -1778884608211
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"username": "",
+            	"password": ""
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Create
+    meta:
+      id: fld_6cd516dea3ff49139fffb5051083a3cd
+      created: 1778883395050
+      modified: 1778883395050
+      sortKey: -1778883395050
+      description: ""
+    children:
+      - url: "{{baseUrl}}/booking"
+        name: Create Booking
+        meta:
+          id: req_93a2d634ab1641aa837d2e24733414af
+          created: 1778883738841
+          modified: 1778885699938
+          isPrivate: false
+          description: ""
+          sortKey: -1778883738841
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstname" : "Teste",
+                "lastname" : "Jr",
+                "totalprice" : 200,
+                "depositpaid" : true,
+                "bookingdates" : {
+                    "checkin" : "2026-05-13",
+                    "checkout" : "2026-06-17"
+                },
+                "additionalneeds" : "My New Job"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking"
+        name: Create Booking without fields
+        meta:
+          id: req_4c93b2d96fbf40a2a85f66c2d05fb7e1
+          created: 1778884411272
+          modified: 1778885677821
+          isPrivate: false
+          description: ""
+          sortKey: -1778884411272
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstname" : "Teste",
+                "lastname" : "Jr",
+                "totalprice" : 200,
+                "depositpaid" : true,
+                "additionalneeds" : "My New Job"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: FIlter
+    meta:
+      id: fld_de18855ceab24c8fb1bcda693468daa6
+      created: 1778883401905
+      modified: 1778883401905
+      sortKey: -1778883401905
+      description: ""
+    children:
+      - url: "{{baseUrl}}/booking?firstname=sally&lastname=Wilson"
+        name: Filter Booking by name
+        meta:
+          id: req_b9c652df2ce148c189802e284758325a
+          created: 1778883574623
+          modified: 1778885656713
+          isPrivate: false
+          description: ""
+          sortKey: -1778883574623
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking?firstname=teste 4&lastname=Jr 4"
+        name: Filter Booking by invalid name
+        meta:
+          id: req_15543295afd04970aa909280e2af5c5a
+          created: 1778884285458
+          modified: 1778885637622
+          isPrivate: false
+          description: ""
+          sortKey: -1778884285458
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking?checkin=2026-05-13&checkout=2026-05-17"
+        name: Filter Booking by checkin
+        meta:
+          id: req_6ed1777c253a49eb8df7ef2b1615c056
+          created: 1778886256395
+          modified: 1778886420703
+          isPrivate: false
+          description: ""
+          sortKey: -1778886256395
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking?checkin=2026-05-19&checkout=2026-05-17"
+        name: Filter Booking by invalid checkin
+        meta:
+          id: req_44583bb7801940df91eca5ab527575d5
+          created: 1778886361645
+          modified: 1778886405254
+          isPrivate: false
+          description: ""
+          sortKey: -1778886361645
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Update
+    meta:
+      id: fld_c2a134d20283448490d3b97afd03a752
+      created: 1778883412767
+      modified: 1778883580136
+      sortKey: -1778883412767
+      description: ""
+    children:
+      - url: "{{baseUrl}}/booking/{{bookingId}}"
+        name: Put Booking
+        meta:
+          id: req_79adba6d1a684d3992a275fd362e09ac
+          created: 1778884008473
+          modified: 1778885602775
+          isPrivate: false
+          description: ""
+          sortKey: -1778884008473
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstname" : "Teste 2",
+                "lastname" : "Jr 2",
+                "totalprice" : 300,
+                "depositpaid" : false,
+                "bookingdates" : {
+                    "checkin" : "2026-05-15",
+                    "checkout" : "2026-06-17"
+                },
+                "additionalneeds" : "My New Job in beTalent"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+          - name: cookie
+            value: "{{token}}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking/{{bookingId}}"
+        name: Patch Booking
+        meta:
+          id: req_2e4001ffb5864ac4ad665a6d5ec16093
+          created: 1778884123657
+          modified: 1778885570759
+          isPrivate: false
+          description: ""
+          sortKey: -1778884123657
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstname" : "Teste 3",
+                "lastname" : "Jr 3",
+                "totalprice" : 300
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+          - name: cookie
+            value: "{{token}}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking/{{invalidBookingId}}"
+        name: Put Booking by invalid id
+        meta:
+          id: req_fe055b2e60ac402087579677154ca1c3
+          created: 1778884336468
+          modified: 1778885534857
+          isPrivate: false
+          description: ""
+          sortKey: -1778884336468
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstname" : "Teste",
+                "lastname" : "Jr",
+                "totalprice" : 200,
+                "depositpaid" : true,
+                "bookingdates" : {
+                    "checkin" : "2026-05-13",
+                    "checkout" : "2026-06-17"
+                },
+                "additionalneeds" : "My New Job"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+          - name: cookie
+            value: "{{token}}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Delete
+    meta:
+      id: fld_6baeefaa6c98437d93a5bf2c3a21271a
+      created: 1778883419026
+      modified: 1778883419026
+      sortKey: -1778883419026
+      description: ""
+    children:
+      - url: "{{baseUrl}}/booking/{{invalidBookingId}}"
+        name: Delete with invalid id
+        meta:
+          id: req_bc1b3b32e066464d91479c826b578b00
+          created: 1778884669115
+          modified: 1778885522454
+          isPrivate: false
+          description: ""
+          sortKey: -1778884669115
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+          - name: cookie
+            value: "{{token}}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking/{{bookingId}}"
+        name: Delete Booking
+        meta:
+          id: req_d53d3e511bee4cb3b1b6489f3f46dd25
+          created: 1778884729125
+          modified: 1778885506413
+          isPrivate: false
+          description: ""
+          sortKey: -1778884729125
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+          - name: cookie
+            value: "{{token}}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Get
+    meta:
+      id: fld_695e08dd1e294e939100ad815fd49c99
+      created: 1778883429205
+      modified: 1778883429205
+      sortKey: -1778883429205
+      description: ""
+    children:
+      - url: "{{baseUrl}}/booking"
+        name: Get All Bookings
+        meta:
+          id: req_d64cd7640af244608f4dd5b121eb6e4b
+          created: 1778883471161
+          modified: 1778885281384
+          isPrivate: false
+          description: ""
+          sortKey: -1778883471161
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking/{{bookingId}}"
+        name: Get Bookings By ID
+        meta:
+          id: req_429a1a682f95435eb45c29e3b5d5c1d7
+          created: 1778883510396
+          modified: 1778885266973
+          isPrivate: false
+          description: ""
+          sortKey: -1778883510396
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/booking/{{invalidBookingId}}"
+        name: Get Bookings by invalid id
+        meta:
+          id: req_9a4b1606a0244f92af3cd1d5ec9155d6
+          created: 1778884208289
+          modified: 1778885438292
+          isPrivate: false
+          description: ""
+          sortKey: -1778884208290
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.5.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_951e9d45c48593332b4dbd72373753a936468b89
+    created: 1778883349968
+    modified: 1778883349968
+environments:
+  name: Base Environment
+  meta:
+    id: env_951e9d45c48593332b4dbd72373753a936468b89
+    created: 1778883349965
+    modified: 1778883349965
+    isPrivate: false

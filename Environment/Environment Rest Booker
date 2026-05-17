@@ -1,0 +1,20 @@
+type: environment.insomnia.rest/5.0
+schema_version: "5.1"
+name: Restfull Booker ENV
+meta:
+  id: wrk_a4401ef5bb6e41dabfeb1564a491b15b
+  created: 1778885049041
+  modified: 1778885049041
+  description: ""
+environments:
+  name: Base Environment
+  meta:
+    id: env_563645de82aa818df898e63812878f538b979b16
+    created: 1778885049047
+    modified: 1778885379621
+    isPrivate: false
+  data:
+    baseUrl: https://restful-booker.herokuapp.com
+    token: token=dfdd7df5f08390a
+    bookingId: "640"
+    invalidBookingId: "-1"
